@@ -107,9 +107,9 @@
         base_layer {
             label = "Base";
             bindings = <
-                &kp Q         &kp W         &kp F        &kp P        &kp B    &kp J  &kp L         &kp U       &kp Y                   &kp SV_A_RING
-                &hml LSHFT A  &hml LALT R   &hml LGUI S  &hml LCTRL T &kp G    &kp M  &hmr RCTRL N  &hmr LGUI E &hmr LALT SV_O_UMLAUT   &hmr RSHFT SV_A_UMLAUT
-                &kp Z         &kp X         &kp C        &kp D        &kp V    &kp K  &kp H         &kp O       &kp I                   &kp SV_APOS
+                &kp Q         &kp W        &kp F        &kp P         &kp B    &kp J  &kp L         &kp U        &kp Y                  &kp SV_A_RING
+                &hml LSHFT A  &hml LALT R  &hml LGUI S  &hml LCTRL T  &kp G    &kp M  &hmr RCTRL N  &hmr LGUI E  &hmr LALT SV_O_UMLAUT  &hmr RSHFT SV_A_UMLAUT
+                &kp Z         &kp X        &kp C        &kp D         &kp V    &kp K  &kp H         &kp O        &kp I                  &kp SV_APOS
                 &mo NUM  &kp LSHFT &kp SPACE  &mo NAV
             >;
         };
@@ -117,9 +117,9 @@
         num_layer {
             label = "Num";
             bindings = <
-                &sft_n1 &kp N7  &kp N8  &kp N9  &sft_n9         TTT  TTT  TTT  TTT  TTT
-                &sft_n3 &kp N4  &kp N5  &kp N6  &sft_n8         TTT  TTT  TTT  TTT  TTT
-                &kp N0  &kp N1  &kp N2  &kp N3  SV_LESS_THAN    TTT  TTT  TTT  TTT  TTT
+                &sft_n1 &kp N7  &kp N8  &kp N9  &sft_n9             TTT  TTT  TTT  TTT  TTT
+                &sft_n3 &kp N4  &kp N5  &kp N6  &sft_n8             TTT  TTT  TTT  TTT  TTT
+                &kp N0  &kp N1  &kp N2  &kp N3  &kp SV_LESS_THAN    TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -147,9 +147,9 @@
         sys_layer {
             label = "Sys";
             bindings = <
-               NNN         NNN           NNN           NNN           NNN   NNN NNN NNN NNN NNN
-               NNN          &bt BT_SEL 3  &bt BT_SEL 4 NNN           NNN   NNN NNN NNN NNN NNN
-                &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2 NNN   NNN NNN NNN NNN NNN
+                NNN         NNN           NNN           NNN           NNN    NNN NNN NNN NNN NNN
+                NNN         &bt BT_SEL 3  &bt BT_SEL 4  NNN           NNN    NNN NNN NNN NNN NNN
+                &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  NNN    NNN NNN NNN NNN NNN
                 &to BASE  &to BASE  &to BASE  &to BASE
             >;
         };
