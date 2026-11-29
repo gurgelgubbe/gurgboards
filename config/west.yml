@@ -4,16 +4,18 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: duckyb
       url-base: https://github.com/duckyb
-
+    - name: joelspadin
+      url-base: https://github.com/joelspadin
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: v0.3.0
       import: app/west.yml
-
     - name: urchin-zmk-module
       remote: duckyb
       revision: main
-
+    - name: zmk-locales
+      remote: joelspadin
+      revision: main
   self:
     path: config
