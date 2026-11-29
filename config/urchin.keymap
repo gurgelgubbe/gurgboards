@@ -26,12 +26,12 @@
 #define KEYS_R  5 6 7 8 9 15 16 17 18 19 25 26 27 28 29
 #define THUMBS  30 31 32 33
 
-#define FLAVOR               "balanced"
-#define REQ_PRIOR_IDLE        150
-#define TAPPING_TERM          200
-#define QUICK_TAP             200
+#define FLAVOR                "tap-preferred"
+#define REQ_PRIOR_IDLE        125
+#define TAPPING_TERM          280
+#define QUICK_TAP             175
 #define COMBO_TIME            35
-#define COMBO_REQ_PRIOR_IDLE  150
+#define COMBO_REQ_PRIOR_IDLE  125
 
 #define SFT_RA_BODY(k)                    \
     bindings = <&kp LS(k)>, <&kp RA(k)>;  \
@@ -77,6 +77,15 @@
             hold-trigger-on-release;
         };
     };
+    
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <NAV NUM>;
+            then-layer = <FN>;
+        };
+    };
+    
     combos {
         compatible = "zmk,combos";
         #define COMBO(name, pos, bind)                           \
@@ -86,7 +95,11 @@
                 key-positions = <pos>;                           \
                 bindings = <bind>;                               \
             };
-        COMBO(combo_ent,  25 26,  &kp ENTER) /* KH */
+        COMBO(combo_tab,  11 12,  &kp TAB)   /* R S */
+        COMBO(combo_esc,  23 24,  &kp ESC)   /* D V */
+        COMBO(combo_ent,  25 26,  &kp ENTER) /* K H */
+        COMBO(combo_bspc, 15 16,  &kp BSPC)  /* M N */
+        COMBO(combo_del,  27 28,  &kp DEL)   /* E Ö */
     };
     
     keymap {
@@ -95,18 +108,18 @@
             label = "Base";
             bindings = <
                 &kp Q         &kp W         &kp F        &kp P        &kp B    &kp J  &kp L         &kp U       &kp Y                   &kp SV_A_RING
-                &hml LSHFT A  &hml LCTRL R  &hml LGUI S  &hml LALT T  &kp G    &kp M  &hmr LALT N  &hmr LGUI E  &hmr RCTRL SV_O_UMLAUT  &hmr RSHFT SV_A_UMLAUT
+                &hml LSHFT A  &hml LALT R   &hml LGUI S  &hml LCTRL T &kp G    &kp M  &hmr RCTRL N  &hmr LGUI E &hmr LALT SV_O_UMLAUT   &hmr RSHFT SV_A_UMLAUT
                 &kp Z         &kp X         &kp C        &kp D        &kp V    &kp K  &kp H         &kp O       &kp I                   &kp SV_APOS
-                &mo NAV  &kp LSHFT &kp SPACE  &mo NUM
+                &mo NUM  &kp LSHFT &kp SPACE  &mo NAV
             >;
         };
         
         num_layer {
             label = "Num";
             bindings = <
-                TTT     &kp N7  &kp N8  &kp N9  TTT    TTT  TTT  TTT  TTT  TTT
-                TTT     &kp N4  &kp N5  &kp N6  TTT    TTT  TTT  TTT  TTT  TTT
-                &kp N0  &kp N1  &kp N2  &kp N3  TTT    TTT  TTT  TTT  TTT  TTT
+                &sft_n1 &kp N7  &kp N8  &kp N9  &sft_n9         TTT  TTT  TTT  TTT  TTT
+                &sft_n3 &kp N4  &kp N5  &kp N6  &sft_n8         TTT  TTT  TTT  TTT  TTT
+                &kp N0  &kp N1  &kp N2  &kp N3  SV_LESS_THAN    TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -114,9 +127,9 @@
         nav_layer {
             label = "Nav";
             bindings = <
-                TTT  TTT  TTT  TTT  TTT    TTT      &kp HOME  &kp PG_UP  &kp PG_DN  &kp END
-                TTT  TTT  TTT  TTT  TTT    TTT      &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT
-                TTT  TTT  TTT  TTT  TTT    &sft_n1  &sft_n2   &sft_n3    &sft_n4    &sft_n5
+                TTT  TTT  TTT  TTT  TTT    &sft_n0      &kp HOME      &kp PG_DN      &kp PG_UP     &kp END
+                TTT  TTT  TTT  TTT  TTT    &sft_n7      &kp LEFT      &kp DOWN       &kp UP        &kp RIGHT
+                TTT  TTT  TTT  TTT  TTT    &kp SV_PLUS  &kp SV_COMMA  &kp SV_PERIOD  &kp SV_MINUS  &sft_n2
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -124,9 +137,9 @@
         fn_layer {
             label = "Fn";
             bindings = <
-                TTT  &kp F7  &kp F8  &kp F9  &kp F10    TTT  TTT  TTT  TTT  TTT
-                TTT  &kp F4  &kp F5  &kp F6  &kp F11    TTT  TTT  TTT  TTT  TTT
-                TTT  &kp F1  &kp F2  &kp F3  &kp F12    TTT  TTT  TTT  TTT  TTT
+                &sft_n4  &kp F7  &kp F8  &kp F9  &kp F10    TTT  TTT  TTT  TTT  TTT
+                &sft_n5  &kp F4  &kp F5  &kp F6  &kp F11    TTT  TTT  TTT  TTT  TTT
+                &sft_n6  &kp F1  &kp F2  &kp F3  &kp F12    TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
