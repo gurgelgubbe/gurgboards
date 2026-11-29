@@ -15,6 +15,7 @@
 #include <dt-bindings/zmk/outputs.h>
 
 #include "keys_se.h"
+#include <locale/keys_sv.h>
 
 #define BASE 0
 #define SYM  1
