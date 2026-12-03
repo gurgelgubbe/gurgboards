@@ -17,7 +17,8 @@
 #define NUM   1
 #define NAV   2
 #define FN    3
-#define SYS   4
+#define SYM   4
+#define SYS   5
 
 #define TTT  &trans
 #define NNN  &none
@@ -28,32 +29,53 @@
 
 #define FLAVOR                "tap-preferred"
 #define REQ_PRIOR_IDLE        125
-#define TAPPING_TERM          280
-#define QUICK_TAP             175
-#define COMBO_TIME            35
-#define COMBO_REQ_PRIOR_IDLE  125
+#define TAPPING_TERM          250
+#define QUICK_TAP             150
+#define COMBO_TIME            100
+#define COMBO_REQ_PRIOR_IDLE  25
 
+/* make the bound key default to shifted level and morph to altgr on shift */
 #define SFT_RA_BODY(k)                    \
     bindings = <&kp LS(k)>, <&kp RA(k)>;  \
+    mods = <(MOD_LSFT|MOD_RSFT)>;
+
+/* make the bound key default to alrgr level and morph to shift on shift */
+#define RA_SFT_BODY(k)                    \
+    bindings = <&kp RA(k)>, <&kp LS(k)>;  \
     mods = <(MOD_LSFT|MOD_RSFT)>;
 
     
 / {
     behaviors {
     
-        /* MOD-MORPH-KINDA, SHIFTED KEYS, RALT WHEN ACTUAL SHIFT IS PRESSED */
-            sft_n1: sft_n1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N1) };
-            sft_n2: sft_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N2) };
-            sft_n3: sft_n3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N3) };
-            sft_n4: sft_n4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N4) };
-            sft_n5: sft_n5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N5) };
-            sft_n6: sft_n6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N6) };
-            sft_n7: sft_n7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N7) };
-            sft_n8: sft_n8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N8) };
-            sft_n9: sft_n9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N9) };
-            sft_n0: sft_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N0) };
+        /* make the bound key default to shifted level and morph to altgr on shift */
+        sft_n1: sft_n1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N1) };
+        sft_n2: sft_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N2) };
+        sft_n3: sft_n3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N3) };
+        sft_n4: sft_n4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N4) };
+        sft_n5: sft_n5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N5) };
+        sft_n6: sft_n6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N6) };
+        sft_n7: sft_n7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N7) };
+        sft_n8: sft_n8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N8) };
+        sft_n9: sft_n9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N9) };
+        sft_n0: sft_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N0) };
+        sft_apos: sft_apos { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_APOS) };
+        sft_plus: sft_plus { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_PLUS) };
+        
+        ra_n0: ra_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N0) };
+        ra_n1: ra_n1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N1) };
+        ra_n2: ra_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N2) };
+        ra_n3: ra_n3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N3) };
+        ra_n4: ra_n4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N4) };
+        ra_n5: ra_n5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N5) };
+        ra_n6: ra_n6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N6) };
+        ra_n7: ra_n7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N7) };
+        ra_n8: ra_n8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N8) };
+        ra_n9: ra_n9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N9) };
+        ra_n0: ra_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N0) };
+        ra_plus: ra_plus { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_PLUS) };
 
-
+        /* home row mods */
         hml: home_row_mod_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -95,11 +117,12 @@
                 key-positions = <pos>;                           \
                 bindings = <bind>;                               \
             };
-        COMBO(combo_tab,  11 12,  &kp TAB)   /* R S */
-        COMBO(combo_esc,  23 24,  &kp ESC)   /* D V */
-        COMBO(combo_ent,  25 26,  &kp ENTER) /* K H */
-        COMBO(combo_bspc, 15 16,  &kp BSPC)  /* M N */
-        COMBO(combo_del,  27 28,  &kp DEL)   /* E Ö */
+        COMBO(combo_tab,  10 11,  &kp TAB)   /* A R */
+        COMBO(combo_esc,  0 1,  &kp ESC)     /* Q W */
+        COMBO(combo_ent,  26 27,  &kp ENTER) /* H O */
+        COMBO(combo_bspc, 6 7,  &kp BSPC)    /* L U */
+        COMBO(combo_del,  7 8,  &kp DEL)     /* U Y */
+        COMBO(combo_sys,  5 9,  &mo SYS)     /* J Å */
     };
     
     keymap {
@@ -110,16 +133,16 @@
                 &kp Q         &kp W        &kp F        &kp P         &kp B    &kp J  &kp L         &kp U        &kp Y                  &kp SV_A_RING
                 &hml LSHFT A  &hml LALT R  &hml LGUI S  &hml LCTRL T  &kp G    &kp M  &hmr RCTRL N  &hmr LGUI E  &hmr LALT SV_O_UMLAUT  &hmr RSHFT SV_A_UMLAUT
                 &kp Z         &kp X        &kp C        &kp D         &kp V    &kp K  &kp H         &kp O        &kp I                  &kp SV_APOS
-                &mo NUM  &kp LSHFT &kp SPACE  &mo NAV
+                &mo NUM  &mo SYM  &kp SPACE  &mo NAV
             >;
         };
         
         num_layer {
             label = "Num";
             bindings = <
-                &sft_n1 &kp N7  &kp N8  &kp N9  &sft_n9             TTT  TTT  TTT  TTT  TTT
-                &sft_n3 &kp N4  &kp N5  &kp N6  &sft_n8             TTT  TTT  TTT  TTT  TTT
-                &kp N0  &kp N1  &kp N2  &kp N3  &kp SV_LESS_THAN    TTT  TTT  TTT  TTT  TTT
+                &sft_apos  &kp N7  &kp N8  &kp N9  &kp SV_PLUS   TTT  TTT  TTT  TTT  TTT
+                &sft_n7    &kp N4  &kp N5  &kp N6  &kp SV_MINUS  TTT  TTT  TTT  TTT  TTT
+                &kp N0     &kp N1  &kp N2  &kp N3  &sft_n0       TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -127,9 +150,9 @@
         nav_layer {
             label = "Nav";
             bindings = <
-                TTT  TTT  TTT  TTT  TTT    &sft_n0      &kp HOME      &kp PG_DN      &kp PG_UP     &kp END
-                TTT  TTT  TTT  TTT  TTT    &sft_n7      &kp LEFT      &kp DOWN       &kp UP        &kp RIGHT
-                TTT  TTT  TTT  TTT  TTT    &kp SV_PLUS  &kp SV_COMMA  &kp SV_PERIOD  &kp SV_MINUS  &sft_n2
+                TTT  TTT  TTT  TTT  TTT    &sft_plus     &kp HOME      &kp PG_DN      &kp PG_UP     &kp END
+                TTT  TTT  TTT  TTT  TTT    &sft_n7       &kp LEFT      &kp DOWN       &kp UP        &kp RIGHT
+                TTT  TTT  TTT  TTT  TTT    &kp SV_TILDE  &kp SV_COMMA  &kp SV_PERIOD  &kp SV_MINUS  &sft_n2
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -137,9 +160,19 @@
         fn_layer {
             label = "Fn";
             bindings = <
-                &sft_n4  &kp F7  &kp F8  &kp F9  &kp F10    TTT  TTT  TTT  TTT  TTT
-                &sft_n5  &kp F4  &kp F5  &kp F6  &kp F11    TTT  TTT  TTT  TTT  TTT
-                &sft_n6  &kp F1  &kp F2  &kp F3  &kp F12    TTT  TTT  TTT  TTT  TTT
+                TTT  &kp F7  &kp F8  &kp F9  &kp F10    TTT  TTT  TTT  TTT  TTT
+                TTT  &kp F4  &kp F5  &kp F6  &kp F11    TTT  TTT  TTT  TTT  TTT
+                TTT  &kp F1  &kp F2  &kp F3  &kp F12    TTT  TTT  TTT  TTT  TTT
+                TTT  TTT  TTT  TTT
+            >;
+        };
+
+        sym_layer {
+            label = "Sym";
+            bindings = <
+                &kp SV_PIPE  &ra_plus &ra_n7     &ra_n0     &kp SV_ACUTE     TTT  TTT  TTT  TTT  TTT
+                &sft_n3      &sft_n5  &sft_n8    &sft_n9    &kp SV_UMLAUT    TTT  TTT  TTT  TTT  TTT
+                &sft_n4      &sft_n6  &kp SV_LT  &kp SV_GT  &kp SV_SECT      TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -147,10 +180,10 @@
         sys_layer {
             label = "Sys";
             bindings = <
-                NNN         NNN           NNN           NNN           NNN    NNN NNN NNN NNN NNN
-                NNN         &bt BT_SEL 3  &bt BT_SEL 4  NNN           NNN    NNN NNN NNN NNN NNN
-                &bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  NNN    NNN NNN NNN NNN NNN
-                &to BASE  &to BASE  &to BASE  &to BASE
+                NNN  NNN           NNN           NNN           NNN    NNN NNN NNN NNN NNN
+                NNN  &bt BT_SEL 3  &bt BT_SEL 4  NNN           NNN    NNN NNN NNN NNN NNN
+                NNN  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  NNN    NNN NNN NNN NNN &bt BT_CLR
+                NNN  NNN  NNN  NNN
             >;
         };
     };
