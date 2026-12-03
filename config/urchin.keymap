@@ -62,7 +62,6 @@
         sft_apos: sft_apos { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_APOS) };
         sft_plus: sft_plus { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_PLUS) };
         
-        ra_n0: ra_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N0) };
         ra_n1: ra_n1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N1) };
         ra_n2: ra_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N2) };
         ra_n3: ra_n3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N3) };
