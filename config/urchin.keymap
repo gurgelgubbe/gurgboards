@@ -34,45 +34,67 @@
 #define COMBO_TIME            100
 #define COMBO_REQ_PRIOR_IDLE  25
 
-/* make the bound key default to shifted level and morph to altgr on shift */
-#define SFT_RA_BODY(k)                    \
-    bindings = <&kp LS(k)>, <&kp RA(k)>;  \
-    mods = <(MOD_LSFT|MOD_RSFT)>;
-
-/* make the bound key default to alrgr level and morph to shift on shift */
-#define RA_SFT_BODY(k)                    \
-    bindings = <&kp RA(k)>, <&kp LS(k)>;  \
-    mods = <(MOD_LSFT|MOD_RSFT)>;
-
     
+/* level codes:  b = base (1)   s = shift (2)   a = altgr (3)   x = shift+altgr (4)
+ * pattern:      <key>_<from>2<to>      n7_s2x = the 7 key, shift level, morphs to level 4 */
+
+#define L_B(k)  k
+#define L_S(k)  LS(k)
+#define L_A(k)  RA(k)
+#define L_X(k)  LS(RA(k))
+
+#define MORPH(from, to)                 \
+    bindings = <&kp from>, <&kp to>;    \
+    mods = <(MOD_LSFT|MOD_RSFT)>;
+
+#define S2A(k)  MORPH(L_S(k), L_A(k))   /* shift   → altgr        */
+#define A2S(k)  MORPH(L_A(k), L_S(k))   /* altgr   → shift        */
+#define S2X(k)  MORPH(L_S(k), L_X(k))   /* shift   → shift+altgr  */
+
 / {
     behaviors {
     
-        /* make the bound key default to shifted level and morph to altgr on shift */
-        sft_n1: sft_n1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N1) };
-        sft_n2: sft_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N2) };
-        sft_n3: sft_n3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N3) };
-        sft_n4: sft_n4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N4) };
-        sft_n5: sft_n5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N5) };
-        sft_n6: sft_n6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N6) };
-        sft_n7: sft_n7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N7) };
-        sft_n8: sft_n8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N8) };
-        sft_n9: sft_n9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N9) };
-        sft_n0: sft_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_N0) };
-        sft_apos: sft_apos { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_APOS) };
-        sft_plus: sft_plus { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; SFT_RA_BODY(SV_PLUS) };
-        
-        ra_n1: ra_n1 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N1) };
-        ra_n2: ra_n2 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N2) };
-        ra_n3: ra_n3 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N3) };
-        ra_n4: ra_n4 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N4) };
-        ra_n5: ra_n5 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N5) };
-        ra_n6: ra_n6 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N6) };
-        ra_n7: ra_n7 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N7) };
-        ra_n8: ra_n8 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N8) };
-        ra_n9: ra_n9 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N9) };
-        ra_n0: ra_n0 { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_N0) };
-        ra_plus: ra_plus { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; RA_SFT_BODY(SV_PLUS) };
+        /* shift -> altgr */
+        apos_s2a: apos_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_APOS) };
+        n0_s2a: n0_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N0) };
+        n1_s2a: n1_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N1) };
+        n2_s2a: n2_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N2) };
+        n3_s2a: n3_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N3) };
+        n4_s2a: n4_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N4) };
+        n5_s2a: n5_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N5) };
+        n6_s2a: n6_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N6) };
+        n7_s2a: n7_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N7) };
+        n8_s2a: n8_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N8) };
+        n9_s2a: n9_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_N9) };
+        plus_s2a: plus_s2a { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2A(SV_PLUS) };
+
+        /* altgr -> shift */
+        apos_a2s: apos_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_APOS) };
+        n0_a2s: n0_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N0) };
+        n1_a2s: n1_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N1) };
+        n2_a2s: n2_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N2) };
+        n3_a2s: n3_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N3) };
+        n4_a2s: n4_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N4) };
+        n5_a2s: n5_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N5) };
+        n6_a2s: n6_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N6) };
+        n7_a2s: n7_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N7) };
+        n8_a2s: n8_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N8) };
+        n9_a2s: n9_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_N9) };
+        plus_a2s: plus_a2s { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; A2S(SV_PLUS) };
+
+        /* shift -> shift+altgr */
+        apos_s2x: apos_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_APOS) };
+        n0_s2x: n0_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N0) };
+        n1_s2x: n1_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N1) };
+        n2_s2x: n2_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N2) };
+        n3_s2x: n3_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N3) };
+        n4_s2x: n4_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N4) };
+        n5_s2x: n5_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N5) };
+        n6_s2x: n6_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N6) };
+        n7_s2x: n7_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N7) };
+        n8_s2x: n8_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N8) };
+        n9_s2x: n9_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_N9) };
+        plus_s2x: plus_s2x { compatible = "zmk,behavior-mod-morph"; #binding-cells = <0>; S2X(SV_PLUS) };
 
         /* home row mods */
         hml: home_row_mod_left {
@@ -139,9 +161,9 @@
         num_layer {
             label = "Num";
             bindings = <
-                &sft_apos  &kp N7  &kp N8  &kp N9  &kp SV_PLUS   TTT  TTT  TTT  TTT  TTT
-                &sft_n7    &kp N4  &kp N5  &kp N6  &kp SV_MINUS  TTT  TTT  TTT  TTT  TTT
-                &kp N0     &kp N1  &kp N2  &kp N3  &sft_n0       TTT  TTT  TTT  TTT  TTT
+                &apos_s2x  &kp N7  &kp N8  &kp N9  &kp SV_PLUS   TTT  TTT  TTT  TTT  TTT
+                &n7_s2x    &kp N4  &kp N5  &kp N6  &kp SV_MINUS  TTT  TTT  TTT  TTT  TTT
+                &kp N0     &kp N1  &kp N2  &kp N3  &n0_s2x       TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -149,9 +171,9 @@
         nav_layer {
             label = "Nav";
             bindings = <
-                TTT  TTT  TTT  TTT  TTT    &sft_plus     &kp HOME      &kp PG_DN      &kp PG_UP     &kp END
-                TTT  TTT  TTT  TTT  TTT    &sft_n7       &kp LEFT      &kp DOWN       &kp UP        &kp RIGHT
-                TTT  TTT  TTT  TTT  TTT    &kp SV_TILDE  &kp SV_COMMA  &kp SV_PERIOD  &kp SV_MINUS  &sft_n2
+                TTT  TTT  TTT  TTT  TTT    &plus_s2a     &kp HOME      &kp PG_DN      &kp PG_UP     &kp END
+                TTT  TTT  TTT  TTT  TTT    &n7_s2a       &kp LEFT      &kp DOWN       &kp UP        &kp RIGHT
+                TTT  TTT  TTT  TTT  TTT    &kp SV_TILDE  &kp SV_COMMA  &kp SV_PERIOD  &kp SV_MINUS  &n2_s2a
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -169,9 +191,9 @@
         sym_layer {
             label = "Sym";
             bindings = <
-                &kp SV_PIPE  &ra_plus &ra_n7     &ra_n0     &kp SV_ACUTE     TTT  TTT  TTT  TTT  TTT
-                &sft_n3      &sft_n5  &sft_n8    &sft_n9    &kp SV_UMLAUT    TTT  TTT  TTT  TTT  TTT
-                &sft_n4      &sft_n6  &kp SV_LT  &kp SV_GT  &kp SV_SECT      TTT  TTT  TTT  TTT  TTT
+                &kp SV_PIPE  &plus_a2s &n7_a2s    &n0_a2s    &kp SV_ACUTE     TTT  TTT  TTT  TTT  TTT
+                &n3_s2a      &n5_s2a   &n8_s2a    &n9_s2a    &kp SV_UMLAUT    TTT  TTT  TTT  TTT  TTT
+                &n4_s2a      &n6_s2a   &kp SV_LT  &kp SV_GT  &kp SV_SECT      TTT  TTT  TTT  TTT  TTT
                 TTT  TTT  TTT  TTT
             >;
         };
@@ -187,4 +209,3 @@
         };
     };
 };
-
