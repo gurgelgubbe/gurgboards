@@ -27,10 +27,10 @@
 #define KEYS_R  5 6 7 8 9 15 16 17 18 19 25 26 27 28 29
 #define THUMBS  30 31 32 33
 
-#define FLAVOR                "tap-preferred"
-#define REQ_PRIOR_IDLE        125
-#define TAPPING_TERM          250
-#define QUICK_TAP             150
+#define FLAVOR                "balanced"
+#define REQ_PRIOR_IDLE        150
+#define TAPPING_TERM          280
+#define QUICK_TAP             175
 #define COMBO_TIME            100
 #define COMBO_REQ_PRIOR_IDLE  25
 
